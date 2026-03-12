@@ -1,11 +1,11 @@
 {
-  "source_type": "synthetic_fallback",
-  "label": "Synthetic city demand dataset",
-  "source_path": "C:\\Users\\dines\\OneDrive\\Desktop\\projects\\energy smart\\acorn_details.csv",
-  "note": "Detected acorn_details.csv, but it is an ACORN reference table rather than the smart-meter dataset with LCLid, tstp, and energy(kWh/hh). Generated a synthetic city-demand dataset instead.",
+  "source_type": "prepared_city_dataset",
+  "label": "Bundled city dataset",
+  "source_path": "bundled://backend/data/city_energy_dataset.csv",
+  "note": "Bundled prepared city-demand dataset for cloud deployment.",
   "source_rows": null,
   "prepared_rows": 14400,
   "households": null,
-  "source_mtime": 1773267425.281,
-  "signature": "synthetic_fallback|C:\\Users\\dines\\OneDrive\\Desktop\\projects\\energy smart\\acorn_details.csv|1773267425.281"
+  "source_mtime": null,
+  "signature": "prepared_city_dataset|bundled://backend/data/city_energy_dataset.csv|static"
 }

@@ -10,7 +10,7 @@ A production-style smart city energy forecasting platform built with Next.js, Fa
 - XGBoost demand model trained on a city-zone dataset
 - Automatic transformation of London smart-meter household data into smart-city zones
 - Honest fallback behavior when only ACORN reference data is available
-- Single-origin frontend setup: the browser uses `http://127.0.0.1:3000`, and Next.js proxies API calls to FastAPI behind the scenes
+- Local single-origin frontend setup: the browser uses `http://127.0.0.1:3000`, and Next.js proxies API calls to FastAPI behind the scenes
 
 ## Data ingestion
 
@@ -63,12 +63,51 @@ Frontend-routed API paths:
 - `http://127.0.0.1:3000/api/overview`
 - `http://127.0.0.1:3000/api/zones`
 - `http://127.0.0.1:3000/api/forecast`
-- `http://127.0.0.1:3000/api/docs`
 
 Direct backend URLs (optional, for debugging only):
 
 - `http://127.0.0.1:8010/health`
 - `http://127.0.0.1:8010/docs`
+
+## Deploy to Vercel
+
+This repo is set up for two Vercel projects from the same GitHub repository.
+
+### 1. Backend project
+
+- Import the repo into Vercel.
+- Set the Root Directory to `backend`.
+- Framework preset: `Other` or let Vercel auto-detect Python.
+- The backend entrypoint is `backend/api/index.py`.
+- Add environment variable `CORS_ORIGINS` with your frontend Vercel URL.
+
+Example:
+
+```bash
+CORS_ORIGINS=https://your-frontend-project.vercel.app
+```
+
+The backend will be available under paths like:
+
+- `https://your-backend-project.vercel.app/api/health`
+- `https://your-backend-project.vercel.app/api/overview`
+
+### 2. Frontend project
+
+- Import the same repo again into Vercel.
+- Set the Root Directory to `frontend`.
+- Framework preset: `Next.js`.
+- Add environment variable `NEXT_PUBLIC_API_URL` pointing to the backend Vercel project with the `/api` prefix.
+
+Example:
+
+```bash
+NEXT_PUBLIC_API_URL=https://your-backend-project.vercel.app/api
+```
+
+### 3. Result
+
+Your shareable production app URL will be the frontend Vercel URL.
 
 ## Generated artifacts
 

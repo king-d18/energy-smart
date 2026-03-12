@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from collections import defaultdict
 from datetime import datetime, timedelta
 
 import pandas as pd
@@ -33,25 +34,81 @@ class ForecastService:
             .sort_values(["zone", "day_of_week", "hour"])
         )
 
+    def _baseline_payload(self, *, temperature: float, humidity: float) -> dict[str, float]:
+        return {
+            "temperature": round(float(temperature), 2),
+            "humidity": round(float(humidity), 2),
+        }
+
+    def _build_hourly_lookup(self, dataset: pd.DataFrame) -> tuple[dict[tuple[str, int], dict[str, float]], dict[str, dict[str, float]]]:
+        baselines = self._hourly_baselines(dataset)
+        lookup: dict[tuple[str, int], dict[str, float]] = {}
+        fallback: dict[str, dict[str, float]] = {}
+
+        for zone in ZONES:
+            zone_rows = baselines[baselines["zone"] == zone].sort_values("hour")
+            if zone_rows.empty:
+                continue
+
+            last_row = zone_rows.iloc[-1]
+            fallback[zone] = self._baseline_payload(
+                temperature=float(last_row["temperature"]),
+                humidity=float(last_row["humidity"]),
+            )
+
+            for row in zone_rows.itertuples(index=False):
+                lookup[(str(row.zone), int(row.hour))] = self._baseline_payload(
+                    temperature=float(row.temperature),
+                    humidity=float(row.humidity),
+                )
+
+        return lookup, fallback
+
+    def _build_daily_lookup(self, dataset: pd.DataFrame) -> dict[tuple[str, int, int], dict[str, float]]:
+        baselines = self._daily_zone_baselines(dataset)
+        lookup: dict[tuple[str, int, int], dict[str, float]] = {}
+
+        for row in baselines.itertuples(index=False):
+            lookup[(str(row.zone), int(row.day_of_week), int(row.hour))] = self._baseline_payload(
+                temperature=float(row.temperature),
+                humidity=float(row.humidity),
+            )
+
+        return lookup
+
+    def _resolve_baseline(
+        self,
+        *,
+        zone: str,
+        hour: int,
+        day_of_week: int,
+        daily_lookup: dict[tuple[str, int, int], dict[str, float]],
+        hourly_lookup: dict[tuple[str, int], dict[str, float]],
+        fallback_lookup: dict[str, dict[str, float]],
+    ) -> dict[str, float]:
+        return (
+            daily_lookup.get((zone, day_of_week, hour))
+            or hourly_lookup.get((zone, hour))
+            or fallback_lookup[zone]
+        )
+
     def build_zone_snapshot(self, at_hour: int | None = None) -> tuple[list[dict[str, float | str]], str | None]:
         dataset = self.model_service.dataset()
         hour = datetime.now().hour if at_hour is None else at_hour
-        baselines = self._hourly_baselines(dataset)
+        hourly_lookup, fallback_lookup = self._build_hourly_lookup(dataset)
+        current_day = datetime.now().weekday()
         request_rows: list[dict[str, float | str | int]] = []
         meta: list[dict[str, float | str]] = []
 
         for zone in ZONES:
-            zone_hour = baselines[(baselines["zone"] == zone) & (baselines["hour"] == hour)]
-            if zone_hour.empty:
-                zone_hour = baselines[baselines["zone"] == zone].tail(1)
-            baseline = zone_hour.iloc[0]
+            baseline = hourly_lookup.get((zone, hour)) or fallback_lookup[zone]
             request_rows.append(
                 {
                     "hour": hour,
-                    "temperature": round(float(baseline["temperature"]), 2),
-                    "humidity": round(float(baseline["humidity"]), 2),
+                    "temperature": baseline["temperature"],
+                    "humidity": baseline["humidity"],
                     "zone": zone,
-                    "day_of_week": datetime.now().weekday(),
+                    "day_of_week": current_day,
                 }
             )
             meta.append(
@@ -94,51 +151,84 @@ class ForecastService:
 
     def build_city_forecast(self) -> dict[str, list[dict[str, float | str]]]:
         dataset = self.model_service.dataset()
-        baseline = self._daily_zone_baselines(dataset)
+        daily_lookup = self._build_daily_lookup(dataset)
+        hourly_lookup, fallback_lookup = self._build_hourly_lookup(dataset)
         now = datetime.now().replace(minute=0, second=0, microsecond=0)
 
-        next_24_hours: list[dict[str, float | str]] = []
+        next_24_requests: list[dict[str, float | str | int]] = []
+        next_24_labels: list[str] = []
+        next_24_order: list[str] = []
         for offset in range(24):
             target = now + timedelta(hours=offset)
-            demand_total = 0.0
+            label = target.strftime("%H:%M")
+            next_24_order.append(label)
             for zone in ZONES:
-                subset = baseline[
-                    (baseline["zone"] == zone)
-                    & (baseline["day_of_week"] == target.weekday())
-                    & (baseline["hour"] == target.hour)
-                ]
-                if subset.empty:
-                    subset = baseline[baseline["zone"] == zone].tail(1)
-                row = subset.iloc[0]
-                demand_total += self.model_service.predict_one(
-                    hour=target.hour,
-                    temperature=float(row["temperature"]),
-                    humidity=float(row["humidity"]),
+                baseline = self._resolve_baseline(
                     zone=zone,
+                    hour=target.hour,
+                    day_of_week=target.weekday(),
+                    daily_lookup=daily_lookup,
+                    hourly_lookup=hourly_lookup,
+                    fallback_lookup=fallback_lookup,
                 )
-            next_24_hours.append({"label": target.strftime("%H:%M"), "demand": round(demand_total, 2)})
+                next_24_requests.append(
+                    {
+                        "hour": target.hour,
+                        "temperature": baseline["temperature"],
+                        "humidity": baseline["humidity"],
+                        "zone": zone,
+                        "day_of_week": target.weekday(),
+                    }
+                )
+                next_24_labels.append(label)
 
-        next_7_days: list[dict[str, float | str]] = []
+        next_24_predictions = self.model_service.predict_dataframe(pd.DataFrame(next_24_requests))
+        next_24_totals: dict[str, float] = defaultdict(float)
+        for label, prediction in zip(next_24_labels, next_24_predictions, strict=True):
+            next_24_totals[label] += prediction
+        next_24_hours = [
+            {"label": label, "demand": round(next_24_totals[label], 2)} for label in next_24_order
+        ]
+
+        next_7_requests: list[dict[str, float | str | int]] = []
+        next_7_labels: list[str] = []
+        next_7_order: list[str] = []
         for day_offset in range(7):
             target_date = now.date() + timedelta(days=day_offset + 1)
-            demand_total = 0.0
-            for zone in ZONES:
-                zone_subset = baseline[
-                    (baseline["zone"] == zone) & (baseline["day_of_week"] == target_date.weekday())
-                ]
-                if zone_subset.empty:
-                    zone_subset = baseline[baseline["zone"] == zone]
-                for _, row in zone_subset.iterrows():
-                    demand_total += self.model_service.predict_one(
-                        hour=int(row["hour"]),
-                        temperature=float(row["temperature"]),
-                        humidity=float(row["humidity"]),
+            label = target_date.strftime("%a")
+            next_7_order.append(label)
+            for hour in range(24):
+                for zone in ZONES:
+                    baseline = self._resolve_baseline(
                         zone=zone,
+                        hour=hour,
+                        day_of_week=target_date.weekday(),
+                        daily_lookup=daily_lookup,
+                        hourly_lookup=hourly_lookup,
+                        fallback_lookup=fallback_lookup,
                     )
-            next_7_days.append({"label": target_date.strftime("%a"), "demand": round(demand_total, 2)})
+                    next_7_requests.append(
+                        {
+                            "hour": hour,
+                            "temperature": baseline["temperature"],
+                            "humidity": baseline["humidity"],
+                            "zone": zone,
+                            "day_of_week": target_date.weekday(),
+                        }
+                    )
+                    next_7_labels.append(label)
+
+        next_7_predictions = self.model_service.predict_dataframe(pd.DataFrame(next_7_requests))
+        next_7_totals: dict[str, float] = defaultdict(float)
+        for label, prediction in zip(next_7_labels, next_7_predictions, strict=True):
+            next_7_totals[label] += prediction
+        next_7_days = [
+            {"label": label, "demand": round(next_7_totals[label], 2)} for label in next_7_order
+        ]
 
         snapshot, _ = self.build_zone_snapshot()
-        renewable_share = renewable_mix_for_hour(now.hour)["solar"] + renewable_mix_for_hour(now.hour)["wind"]
+        renewable_mix = renewable_mix_for_hour(now.hour)
+        renewable_share = renewable_mix["solar"] + renewable_mix["wind"]
         zone_forecast: list[dict[str, float | str]] = []
         for zone in snapshot:
             demand = float(zone["demand"])
