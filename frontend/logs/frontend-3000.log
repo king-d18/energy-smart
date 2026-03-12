@@ -1,0 +1,642 @@
+
+> ai-smart-city-energy-intelligence-platform@0.1.0 dev
+> next dev --hostname 127.0.0.1 --port 3000
+
+  ▲ Next.js 14.2.35
+  - Local:        http://127.0.0.1:3000
+  - Network:      http://127.0.0.1:3000
+
+ ✓ Starting...
+ ✓ Ready in 2.7s
+ ○ Compiling /control-center/overview ...
+ ✓ Compiled /control-center/overview in 9.7s (2325 modules)
+ GET /control-center/overview 200 in 10515ms
+ GET /control-center/overview 200 in 348ms
+ ○ Compiling /control-center/ai-prediction ...
+ ✓ Compiled /control-center/ai-prediction in 9.6s (2451 modules)
+ ○ Compiling /control-center/forecast ...
+ ✓ Compiled /control-center/forecast in 2.3s (2444 modules)
+ ✓ Compiled in 2.5s (2463 modules)
+ ✓ Compiled in 1999ms (2463 modules)
+ ✓ Compiled in 1995ms (2463 modules)
+ GET /control-center/overview 200 in 535ms
+ GET /control-center/overview 200 in 123ms
+ ○ Compiling /_not-found ...
+ ✓ Compiled /_not-found in 3.2s (2447 modules)
+ GET /.well-known/appspecific/com.chrome.devtools.json 404 in 3467ms
+ ✓ Compiled in 2.7s (2463 modules)
+ ✓ Compiled in 1231ms (2463 modules)
+ ✓ Compiled in 2.8s (2463 modules)
+ ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+ GET /control-center/ai-prediction 200 in 891ms
+ ✓ Compiled in 3.3s (2463 modules)
+ ✓ Compiled in 769ms (1235 modules)
+ GET /control-center/ai-prediction 200 in 839ms
+ GET /control-center/ai-prediction 200 in 106ms
+ ✓ Compiled in 2.2s (2463 modules)
+ ✓ Compiled in 1323ms (2463 modules)
+ GET /control-center/ai-prediction 200 in 480ms
+ GET /control-center/ai-prediction 200 in 73ms
+ ✓ Compiled in 2.1s (2463 modules)
+ GET /control-center/ai-prediction 200 in 511ms
+ ✓ Compiled in 3.5s (2463 modules)
+ GET /control-center/ai-prediction 200 in 202ms
+ GET /control-center/ai-prediction 200 in 79ms
+ ✓ Compiled in 1776ms (1235 modules)
+ ✓ Compiled in 480ms (1235 modules)
+ ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+ ✓ Compiled in 4.3s (2447 modules)
+ ⨯ app\control-center\ai-prediction\page.tsx (174:14) @ CrystalRenewablePie
+ ⨯ ReferenceError: CrystalRenewablePie is not defined
+    at PredictionPage (./app/control-center/ai-prediction/page.tsx:441:115)
+digest: "1859515935"
+[0m [90m 172 |[39m             description[33m=[39m[32m"Current supply split between solar, wind, and conventional grid support."[39m[0m
+[0m [90m 173 |[39m           [33m>[39m[0m
+[0m[31m[1m>[22m[39m[90m 174 |[39m             [33m<[39m[33mCrystalRenewablePie[39m data[33m=[39m{chartData} [33m/[39m[33m>[39m[0m
+[0m [90m     |[39m              [31m[1m^[22m[39m[0m
+[0m [90m 175 |[39m           [33m<[39m[33m/[39m[33mChartShell[39m[33m>[39m[0m
+[0m [90m 176 |[39m[0m
+[0m [90m 177 |[39m           [33m<[39m[33mdiv[39m className[33m=[39m[32m"space-y-6"[39m[33m>[39m[0m
+ ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+ GET /control-center/ai-prediction 500 in 805ms
+ ⨯ ./app/control-center/ai-prediction/page.tsx
+Error: 
+  [31mx[0m Expected ';', '}' or <eof>
+   ,-[[36;1;4mC:\Users\dines\OneDrive\Desktop\projects\energy smart\frontend\app\control-center\ai-prediction\page.tsx[0m:3:1]
+ [2m3[0m | import { motion } from "framer-motion";
+ [2m4[0m | import { AlertTriangle, Leaf, MapPinned, Sparkles } from "lucide-react";
+ [2m5[0m | import { useEffect, useMemo, useState } from "react";
+ [2m6[0m | import { ChartShell } from "@/components/dashboard/chart-shell";`r`nimport { CrystalRenewablePie } from "@/components/prediction/crystal-renewable-pie";
+   : [31;1m                                                                ^|^[0m[33;1m^^^^^^^[0m
+   :                                                                  [31;1m`-- [31;1mThis is the expression part of an expression statement[0m[0m
+ [2m7[0m | import { EnergyMap } from "@/components/prediction/energy-map";
+ [2m8[0m | import { PageHeader } from "@/components/ui/page-header";
+ [2m9[0m | import { PageTransition } from "@/components/ui/page-transition";
+   `----
+
+Caused by:
+    Syntax Error
+
+Import trace for requested module:
+./app/control-center/ai-prediction/page.tsx
+ ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+ ○ Compiling /_error ...
+ ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+ ⨯ ./app/control-center/ai-prediction/page.tsx
+Error: 
+  [31mx[0m Expected ';', '}' or <eof>
+   ,-[[36;1;4mC:\Users\dines\OneDrive\Desktop\projects\energy smart\frontend\app\control-center\ai-prediction\page.tsx[0m:3:1]
+ [2m3[0m | import { motion } from "framer-motion";
+ [2m4[0m | import { AlertTriangle, Leaf, MapPinned, Sparkles } from "lucide-react";
+ [2m5[0m | import { useEffect, useMemo, useState } from "react";
+ [2m6[0m | import { ChartShell } from "@/components/dashboard/chart-shell";`r`nimport { CrystalRenewablePie } from "@/components/prediction/crystal-renewable-pie";
+   : [31;1m                                                                ^|^[0m[33;1m^^^^^^^[0m
+   :                                                                  [31;1m`-- [31;1mThis is the expression part of an expression statement[0m[0m
+ [2m7[0m | import { EnergyMap } from "@/components/prediction/energy-map";
+ [2m8[0m | import { PageHeader } from "@/components/ui/page-header";
+ [2m9[0m | import { PageTransition } from "@/components/ui/page-transition";
+   `----
+
+Caused by:
+    Syntax Error
+
+Import trace for requested module:
+./app/control-center/ai-prediction/page.tsx
+ ⨯ ./app/control-center/ai-prediction/page.tsx
+Error: 
+  [31mx[0m Expected ';', '}' or <eof>
+   ,-[[36;1;4mC:\Users\dines\OneDrive\Desktop\projects\energy smart\frontend\app\control-center\ai-prediction\page.tsx[0m:3:1]
+ [2m3[0m | import { motion } from "framer-motion";
+ [2m4[0m | import { AlertTriangle, Leaf, MapPinned, Sparkles } from "lucide-react";
+ [2m5[0m | import { useEffect, useMemo, useState } from "react";
+ [2m6[0m | import { ChartShell } from "@/components/dashboard/chart-shell";`r`nimport { CrystalRenewablePie } from "@/components/prediction/crystal-renewable-pie";
+   : [31;1m                                                                ^|^[0m[33;1m^^^^^^^[0m
+   :                                                                  [31;1m`-- [31;1mThis is the expression part of an expression statement[0m[0m
+ [2m7[0m | import { EnergyMap } from "@/components/prediction/energy-map";
+ [2m8[0m | import { PageHeader } from "@/components/ui/page-header";
+ [2m9[0m | import { PageTransition } from "@/components/ui/page-transition";
+   `----
+
+Caused by:
+    Syntax Error
+
+Import trace for requested module:
+./app/control-center/ai-prediction/page.tsx
+ GET /control-center/ai-prediction 500 in 8330ms
+ ✓ Compiled /_error in 3.4s (2676 modules)
+ ○ Compiling /_not-found ...
+ ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+ GET /control-center/ai-prediction 200 in 716ms
+ ✓ Compiled /_not-found in 1719ms (2660 modules)
+ ✓ Compiled in 2.2s (2679 modules)
+ GET /control-center/ai-prediction 200 in 279ms
+ GET /control-center/ai-prediction 200 in 75ms
+ GET /control-center/ai-prediction 200 in 88ms
+ ✓ Compiled in 929ms (1414 modules)
+ ✓ Compiled in 662ms (1414 modules)
+ ✓ Compiled in 4s (2678 modules)
+ ✓ Compiled in 1444ms (2678 modules)
+ GET /control-center/forecast 200 in 513ms
+ ✓ Compiled in 1506ms (2678 modules)
+ GET /control-center/forecast 200 in 279ms
+ ✓ Compiled in 2.6s (2678 modules)
+ ✓ Compiled in 2.1s (2678 modules)
+ GET /control-center/forecast 200 in 1034ms
+ ✓ Compiled in 877ms (1415 modules)
+ ✓ Compiled in 530ms (1415 modules)
+ ✓ Compiled in 3.2s (2678 modules)
+ ✓ Compiled in 505ms (1415 modules)
+ ✓ Compiled in 624ms (1415 modules)
+ ✓ Compiled in 486ms (1415 modules)
+ ✓ Compiled in 457ms (1415 modules)
+ ✓ Compiled in 464ms (1415 modules)
+ ✓ Compiled in 432ms (1415 modules)
+ ✓ Compiled in 414ms (1415 modules)
+ ✓ Compiled in 3.3s (2685 modules)
+ ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+ GET /control-center/forecast 200 in 880ms
+ ✓ Compiled in 2.2s (2685 modules)
+ ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+ GET /control-center/ai-prediction 200 in 705ms
+ ✓ Compiled in 1103ms (2685 modules)
+ ⚠ Fast Refresh had to perform a full reload. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+ GET /control-center/forecast 200 in 233ms
+ ⨯ ./app/control-center/overview/page.tsx
+Error: 
+  [31mx[0m Expected ':', got ';'
+     ,-[[36;1;4mC:\Users\dines\OneDrive\Desktop\projects\energy smart\frontend\app\control-center\overview\page.tsx[0m:360:1]
+ [2m360[0m |       value: `${data.metrics.efficiency_score.toFixed(1)}%`,
+ [2m361[0m |       detail: "Composite score balancing demand pressure against renewable usage.",
+ [2m362[0m |     },
+ [2m363[0m |   ];
+     : [31;1m   ^[0m
+ [2m364[0m | 
+ [2m365[0m |   return (
+ [2m366[0m |     <PageTransition>
+     `----
+
+Caused by:
+    Syntax Error
+
+Import trace for requested module:
+./app/control-center/overview/page.tsx
+ GET /control-center/forecast 500 in 49ms
+ GET /control-center/ai-prediction 500 in 41ms
+ ⚠ ./app/control-center/overview/page.tsx
+Attempted import error: 'getApiErrorMessage' is not exported from '@/lib/api' (imported as 'getApiErrorMessage').
+
+Import trace for requested module:
+./app/control-center/overview/page.tsx
+
+./app/control-center/overview/page.tsx
+Attempted import error: 'getApiErrorMessage' is not exported from '@/lib/api' (imported as 'getApiErrorMessage').
+
+Import trace for requested module:
+./app/control-center/overview/page.tsx
+ ⚠ ./app/control-center/overview/page.tsx
+Attempted import error: 'getApiErrorMessage' is not exported from '@/lib/api' (imported as 'getApiErrorMessage').
+
+Import trace for requested module:
+./app/control-center/overview/page.tsx
+
+./app/control-center/overview/page.tsx
+Attempted import error: 'getApiErrorMessage' is not exported from '@/lib/api' (imported as 'getApiErrorMessage').
+
+Import trace for requested module:
+./app/control-center/overview/page.tsx
+ ○ Compiling /_not-found ...
+ ⚠ ./app/control-center/overview/page.tsx
+Attempted import error: 'getApiErrorMessage' is not exported from '@/lib/api' (imported as 'getApiErrorMessage').
+
+Import trace for requested module:
+./app/control-center/overview/page.tsx
+
+./app/control-center/overview/page.tsx
+Attempted import error: 'getApiErrorMessage' is not exported from '@/lib/api' (imported as 'getApiErrorMessage').
+
+Import trace for requested module:
+./app/control-center/overview/page.tsx
+ GET /_next/static/webpack/3fa8c9280bfd1c15.webpack.hot-update.json 404 in 1764ms
+ ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+ GET /control-center/forecast 200 in 825ms
+ GET /_next/static/webpack/3fa8c9280bfd1c15.webpack.hot-update.json 404 in 44ms
+ ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+ GET /control-center/ai-prediction 200 in 216ms
+ ⚠ ./app/control-center/overview/page.tsx
+Attempted import error: 'getApiErrorMessage' is not exported from '@/lib/api' (imported as 'getApiErrorMessage').
+
+Import trace for requested module:
+./app/control-center/overview/page.tsx
+
+./app/control-center/overview/page.tsx
+Attempted import error: 'getApiErrorMessage' is not exported from '@/lib/api' (imported as 'getApiErrorMessage').
+
+Import trace for requested module:
+./app/control-center/overview/page.tsx
+ ⚠ ./app/control-center/forecast/page.tsx
+Attempted import error: 'getApiErrorMessage' is not exported from '@/lib/api' (imported as 'getApiErrorMessage').
+
+Import trace for requested module:
+./app/control-center/forecast/page.tsx
+
+./app/control-center/overview/page.tsx
+Attempted import error: 'getApiErrorMessage' is not exported from '@/lib/api' (imported as 'getApiErrorMessage').
+
+Import trace for requested module:
+./app/control-center/overview/page.tsx
+
+./app/control-center/forecast/page.tsx
+Attempted import error: 'getApiErrorMessage' is not exported from '@/lib/api' (imported as 'getApiErrorMessage').
+
+Import trace for requested module:
+./app/control-center/forecast/page.tsx
+
+./app/control-center/overview/page.tsx
+Attempted import error: 'getApiErrorMessage' is not exported from '@/lib/api' (imported as 'getApiErrorMessage').
+
+Import trace for requested module:
+./app/control-center/overview/page.tsx
+ ⚠ Fast Refresh had to perform a full reload. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+ GET /control-center/forecast 200 in 510ms
+ ⚠ ./app/control-center/ai-prediction/page.tsx
+Attempted import error: 'getApiErrorMessage' is not exported from '@/lib/api' (imported as 'getApiErrorMessage').
+
+Import trace for requested module:
+./app/control-center/ai-prediction/page.tsx
+
+./app/control-center/ai-prediction/page.tsx
+Attempted import error: 'getApiErrorMessage' is not exported from '@/lib/api' (imported as 'getApiErrorMessage').
+
+Import trace for requested module:
+./app/control-center/ai-prediction/page.tsx
+
+./app/control-center/forecast/page.tsx
+Attempted import error: 'getApiErrorMessage' is not exported from '@/lib/api' (imported as 'getApiErrorMessage').
+
+Import trace for requested module:
+./app/control-center/forecast/page.tsx
+
+./app/control-center/overview/page.tsx
+Attempted import error: 'getApiErrorMessage' is not exported from '@/lib/api' (imported as 'getApiErrorMessage').
+
+Import trace for requested module:
+./app/control-center/overview/page.tsx
+
+./app/control-center/ai-prediction/page.tsx
+Attempted import error: 'getApiErrorMessage' is not exported from '@/lib/api' (imported as 'getApiErrorMessage').
+
+Import trace for requested module:
+./app/control-center/ai-prediction/page.tsx
+
+./app/control-center/ai-prediction/page.tsx
+Attempted import error: 'getApiErrorMessage' is not exported from '@/lib/api' (imported as 'getApiErrorMessage').
+
+Import trace for requested module:
+./app/control-center/ai-prediction/page.tsx
+
+./app/control-center/forecast/page.tsx
+Attempted import error: 'getApiErrorMessage' is not exported from '@/lib/api' (imported as 'getApiErrorMessage').
+
+Import trace for requested module:
+./app/control-center/forecast/page.tsx
+
+./app/control-center/overview/page.tsx
+Attempted import error: 'getApiErrorMessage' is not exported from '@/lib/api' (imported as 'getApiErrorMessage').
+
+Import trace for requested module:
+./app/control-center/overview/page.tsx
+ ⚠ ./app/control-center/ai-prediction/page.tsx
+Attempted import error: 'getApiErrorMessage' is not exported from '@/lib/api' (imported as 'getApiErrorMessage').
+
+Import trace for requested module:
+./app/control-center/ai-prediction/page.tsx
+
+./app/control-center/ai-prediction/page.tsx
+Attempted import error: 'getApiErrorMessage' is not exported from '@/lib/api' (imported as 'getApiErrorMessage').
+
+Import trace for requested module:
+./app/control-center/ai-prediction/page.tsx
+
+./app/control-center/forecast/page.tsx
+Attempted import error: 'getApiErrorMessage' is not exported from '@/lib/api' (imported as 'getApiErrorMessage').
+
+Import trace for requested module:
+./app/control-center/forecast/page.tsx
+
+./app/control-center/overview/page.tsx
+Attempted import error: 'getApiErrorMessage' is not exported from '@/lib/api' (imported as 'getApiErrorMessage').
+
+Import trace for requested module:
+./app/control-center/overview/page.tsx
+
+./app/control-center/ai-prediction/page.tsx
+Attempted import error: 'getApiErrorMessage' is not exported from '@/lib/api' (imported as 'getApiErrorMessage').
+
+Import trace for requested module:
+./app/control-center/ai-prediction/page.tsx
+
+./app/control-center/ai-prediction/page.tsx
+Attempted import error: 'getApiErrorMessage' is not exported from '@/lib/api' (imported as 'getApiErrorMessage').
+
+Import trace for requested module:
+./app/control-center/ai-prediction/page.tsx
+
+./app/control-center/forecast/page.tsx
+Attempted import error: 'getApiErrorMessage' is not exported from '@/lib/api' (imported as 'getApiErrorMessage').
+
+Import trace for requested module:
+./app/control-center/forecast/page.tsx
+
+./app/control-center/overview/page.tsx
+Attempted import error: 'getApiErrorMessage' is not exported from '@/lib/api' (imported as 'getApiErrorMessage').
+
+Import trace for requested module:
+./app/control-center/overview/page.tsx
+ ⚠ ./app/control-center/ai-prediction/page.tsx
+Attempted import error: 'getApiErrorMessage' is not exported from '@/lib/api' (imported as 'getApiErrorMessage').
+
+Import trace for requested module:
+./app/control-center/ai-prediction/page.tsx
+
+./app/control-center/ai-prediction/page.tsx
+Attempted import error: 'getApiErrorMessage' is not exported from '@/lib/api' (imported as 'getApiErrorMessage').
+
+Import trace for requested module:
+./app/control-center/ai-prediction/page.tsx
+
+./app/control-center/forecast/page.tsx
+Attempted import error: 'getApiErrorMessage' is not exported from '@/lib/api' (imported as 'getApiErrorMessage').
+
+Import trace for requested module:
+./app/control-center/forecast/page.tsx
+
+./app/control-center/overview/page.tsx
+Attempted import error: 'getApiErrorMessage' is not exported from '@/lib/api' (imported as 'getApiErrorMessage').
+
+Import trace for requested module:
+./app/control-center/overview/page.tsx
+
+./app/control-center/ai-prediction/page.tsx
+Attempted import error: 'getApiErrorMessage' is not exported from '@/lib/api' (imported as 'getApiErrorMessage').
+
+Import trace for requested module:
+./app/control-center/ai-prediction/page.tsx
+
+./app/control-center/ai-prediction/page.tsx
+Attempted import error: 'getApiErrorMessage' is not exported from '@/lib/api' (imported as 'getApiErrorMessage').
+
+Import trace for requested module:
+./app/control-center/ai-prediction/page.tsx
+
+./app/control-center/forecast/page.tsx
+Attempted import error: 'getApiErrorMessage' is not exported from '@/lib/api' (imported as 'getApiErrorMessage').
+
+Import trace for requested module:
+./app/control-center/forecast/page.tsx
+
+./app/control-center/overview/page.tsx
+Attempted import error: 'getApiErrorMessage' is not exported from '@/lib/api' (imported as 'getApiErrorMessage').
+
+Import trace for requested module:
+./app/control-center/overview/page.tsx
+ GET /control-center/overview 200 in 651ms
+ ⚠ ./app/control-center/ai-prediction/page.tsx
+Attempted import error: 'getApiErrorMessage' is not exported from '@/lib/api' (imported as 'getApiErrorMessage').
+
+Import trace for requested module:
+./app/control-center/ai-prediction/page.tsx
+
+./app/control-center/ai-prediction/page.tsx
+Attempted import error: 'getApiErrorMessage' is not exported from '@/lib/api' (imported as 'getApiErrorMessage').
+
+Import trace for requested module:
+./app/control-center/ai-prediction/page.tsx
+
+./app/control-center/forecast/page.tsx
+Attempted import error: 'getApiErrorMessage' is not exported from '@/lib/api' (imported as 'getApiErrorMessage').
+
+Import trace for requested module:
+./app/control-center/forecast/page.tsx
+
+./app/control-center/overview/page.tsx
+Attempted import error: 'getApiErrorMessage' is not exported from '@/lib/api' (imported as 'getApiErrorMessage').
+
+Import trace for requested module:
+./app/control-center/overview/page.tsx
+
+./app/control-center/ai-prediction/page.tsx
+Attempted import error: 'getApiErrorMessage' is not exported from '@/lib/api' (imported as 'getApiErrorMessage').
+
+Import trace for requested module:
+./app/control-center/ai-prediction/page.tsx
+
+./app/control-center/ai-prediction/page.tsx
+Attempted import error: 'getApiErrorMessage' is not exported from '@/lib/api' (imported as 'getApiErrorMessage').
+
+Import trace for requested module:
+./app/control-center/ai-prediction/page.tsx
+
+./app/control-center/forecast/page.tsx
+Attempted import error: 'getApiErrorMessage' is not exported from '@/lib/api' (imported as 'getApiErrorMessage').
+
+Import trace for requested module:
+./app/control-center/forecast/page.tsx
+
+./app/control-center/overview/page.tsx
+Attempted import error: 'getApiErrorMessage' is not exported from '@/lib/api' (imported as 'getApiErrorMessage').
+
+Import trace for requested module:
+./app/control-center/overview/page.tsx
+ ⚠ ./app/control-center/ai-assistant/page.tsx
+Attempted import error: 'getApiErrorMessage' is not exported from '@/lib/api' (imported as 'getApiErrorMessage').
+
+Import trace for requested module:
+./app/control-center/ai-assistant/page.tsx
+
+./app/control-center/ai-prediction/page.tsx
+Attempted import error: 'getApiErrorMessage' is not exported from '@/lib/api' (imported as 'getApiErrorMessage').
+
+Import trace for requested module:
+./app/control-center/ai-prediction/page.tsx
+
+./app/control-center/ai-prediction/page.tsx
+Attempted import error: 'getApiErrorMessage' is not exported from '@/lib/api' (imported as 'getApiErrorMessage').
+
+Import trace for requested module:
+./app/control-center/ai-prediction/page.tsx
+
+./app/control-center/forecast/page.tsx
+Attempted import error: 'getApiErrorMessage' is not exported from '@/lib/api' (imported as 'getApiErrorMessage').
+
+Import trace for requested module:
+./app/control-center/forecast/page.tsx
+
+./app/control-center/overview/page.tsx
+Attempted import error: 'getApiErrorMessage' is not exported from '@/lib/api' (imported as 'getApiErrorMessage').
+
+Import trace for requested module:
+./app/control-center/overview/page.tsx
+
+./app/control-center/ai-assistant/page.tsx
+Attempted import error: 'getApiErrorMessage' is not exported from '@/lib/api' (imported as 'getApiErrorMessage').
+
+Import trace for requested module:
+./app/control-center/ai-assistant/page.tsx
+
+./app/control-center/ai-prediction/page.tsx
+Attempted import error: 'getApiErrorMessage' is not exported from '@/lib/api' (imported as 'getApiErrorMessage').
+
+Import trace for requested module:
+./app/control-center/ai-prediction/page.tsx
+
+./app/control-center/ai-prediction/page.tsx
+Attempted import error: 'getApiErrorMessage' is not exported from '@/lib/api' (imported as 'getApiErrorMessage').
+
+Import trace for requested module:
+./app/control-center/ai-prediction/page.tsx
+
+./app/control-center/forecast/page.tsx
+Attempted import error: 'getApiErrorMessage' is not exported from '@/lib/api' (imported as 'getApiErrorMessage').
+
+Import trace for requested module:
+./app/control-center/forecast/page.tsx
+
+./app/control-center/overview/page.tsx
+Attempted import error: 'getApiErrorMessage' is not exported from '@/lib/api' (imported as 'getApiErrorMessage').
+
+Import trace for requested module:
+./app/control-center/overview/page.tsx
+ GET /control-center/forecast 200 in 4934ms
+ GET /control-center/ai-prediction 200 in 4937ms
+ GET /control-center/ai-assistant 200 in 5054ms
+ ⚠ ./app/control-center/ai-assistant/page.tsx
+Attempted import error: 'getApiErrorMessage' is not exported from '@/lib/api' (imported as 'getApiErrorMessage').
+
+Import trace for requested module:
+./app/control-center/ai-assistant/page.tsx
+
+./app/control-center/ai-prediction/page.tsx
+Attempted import error: 'getApiErrorMessage' is not exported from '@/lib/api' (imported as 'getApiErrorMessage').
+
+Import trace for requested module:
+./app/control-center/ai-prediction/page.tsx
+
+./app/control-center/ai-prediction/page.tsx
+Attempted import error: 'getApiErrorMessage' is not exported from '@/lib/api' (imported as 'getApiErrorMessage').
+
+Import trace for requested module:
+./app/control-center/ai-prediction/page.tsx
+
+./app/control-center/forecast/page.tsx
+Attempted import error: 'getApiErrorMessage' is not exported from '@/lib/api' (imported as 'getApiErrorMessage').
+
+Import trace for requested module:
+./app/control-center/forecast/page.tsx
+
+./app/control-center/overview/page.tsx
+Attempted import error: 'getApiErrorMessage' is not exported from '@/lib/api' (imported as 'getApiErrorMessage').
+
+Import trace for requested module:
+./app/control-center/overview/page.tsx
+
+./app/control-center/ai-prediction/page.tsx
+Attempted import error: 'getApiErrorMessage' is not exported from '@/lib/api' (imported as 'getApiErrorMessage').
+
+Import trace for requested module:
+./app/control-center/ai-prediction/page.tsx
+
+./app/control-center/ai-prediction/page.tsx
+Attempted import error: 'getApiErrorMessage' is not exported from '@/lib/api' (imported as 'getApiErrorMessage').
+
+Import trace for requested module:
+./app/control-center/ai-prediction/page.tsx
+
+./app/control-center/forecast/page.tsx
+Attempted import error: 'getApiErrorMessage' is not exported from '@/lib/api' (imported as 'getApiErrorMessage').
+
+Import trace for requested module:
+./app/control-center/forecast/page.tsx
+
+./app/control-center/overview/page.tsx
+Attempted import error: 'getApiErrorMessage' is not exported from '@/lib/api' (imported as 'getApiErrorMessage').
+
+Import trace for requested module:
+./app/control-center/overview/page.tsx
+ ⚠ Fast Refresh had to perform a full reload. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+ GET /control-center/forecast 200 in 524ms
+ ⚠ Fast Refresh had to perform a full reload. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+ GET /control-center/ai-prediction 200 in 135ms
+ GET /control-center/overview 200 in 181ms
+ ⚠ Fast Refresh had to perform a full reload. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+ ✓ Compiled /control-center/ai-assistant in 2.3s (2694 modules)
+ GET /control-center/forecast 200 in 1608ms
+ GET /control-center/overview 200 in 238ms
+ ⚠ Fast Refresh had to perform a full reload. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+ GET /control-center/ai-prediction 200 in 69ms
+ GET /control-center/overview 200 in 57ms
+ GET /control-center/forecast 200 in 83ms
+ GET /control-center/ai-prediction 200 in 90ms
+ ○ Compiling /control-center/ai-assistant ...
+ ✓ Compiled /control-center/ai-assistant in 1150ms (1275 modules)
+ GET /control-center/ai-assistant 200 in 1398ms
+ ○ Compiling / ...
+ ✓ Compiled / in 3s (2704 modules)
+ GET / 200 in 3395ms
+ ⚠ Found a change in next.config.mjs. Restarting the server to apply the changes...
+  ▲ Next.js 14.2.35
+  - Local:        http://127.0.0.1:3000
+  - Network:      http://127.0.0.1:3000
+
+ ✓ Starting...
+ ✓ Ready in 6.8s
+(node:10420) [DEP0060] DeprecationWarning: The `util._extend` API is deprecated. Please use Object.assign() instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ ○ Compiling / ...
+ ✓ Compiled / in 24.5s (1195 modules)
+ ○ Compiling /control-center/overview ...
+ ✓ Compiled /control-center/overview in 45.9s (2348 modules)
+ GET / 200 in 282ms
+ ○ Compiling /control-center/ai-prediction ...
+ ✓ Compiled /control-center/ai-prediction in 3.9s (2439 modules)
+ GET /control-center/ai-prediction 200 in 4650ms
+ GET / 200 in 406ms
+Failed to proxy http://127.0.0.1:8010/overview Error: socket hang up
+    at Socket.socketCloseListener (node:_http_client:548:27)
+    at Socket.emit (node:events:520:35)
+    at TCP.<anonymous> (node:net:346:12) {
+  code: 'ECONNRESET'
+}
+Error: socket hang up
+    at Socket.socketCloseListener (node:_http_client:548:27)
+    at Socket.emit (node:events:520:35)
+    at TCP.<anonymous> (node:net:346:12) {
+  code: 'ECONNRESET'
+}
+Failed to proxy http://127.0.0.1:8010/overview Error: socket hang up
+    at Socket.socketCloseListener (node:_http_client:548:27)
+    at Socket.emit (node:events:520:35)
+    at TCP.<anonymous> (node:net:346:12) {
+  code: 'ECONNRESET'
+}
+Error: socket hang up
+    at Socket.socketCloseListener (node:_http_client:548:27)
+    at Socket.emit (node:events:520:35)
+    at TCP.<anonymous> (node:net:346:12) {
+  code: 'ECONNRESET'
+}
+ ○ Compiling /_error ...
+ ✓ Compiled /_error in 11s (2617 modules)
+ GET / 200 in 805ms
+ GET / 200 in 103ms
+ ⚠ Cross origin request detected from eveline-tetrahydrated-abril.ngrok-free.dev to /_next/* resource. In a future major version of Next.js, you will need to explicitly configure "allowedDevOrigins" in next.config to allow this.
+Read more: https://nextjs.org/docs/app/api-reference/config/next-config-js/allowedDevOrigins
+ GET / 200 in 82ms
+ GET / 200 in 98ms
+ ○ Compiling /control-center/ai-prediction ...
+ ✓ Compiled /control-center/ai-prediction in 2.5s (1265 modules)
+ GET / 200 in 420ms
+ ○ Compiling /control-center/forecast ...
+ ✓ Compiled /control-center/forecast in 3.7s (2685 modules)
+ ○ Compiling /control-center/ai-assistant ...
+ ✓ Compiled /control-center/ai-assistant in 2.8s (2697 modules)
+ GET / 200 in 251ms
