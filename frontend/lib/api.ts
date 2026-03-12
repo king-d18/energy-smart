@@ -8,7 +8,7 @@ import type {
   ZonesResponse,
 } from "@/lib/types";
 
-export const API_BASE = (process.env.NEXT_PUBLIC_API_URL ?? "/api").replace(/\/$/, "");
+export const API_BASE = "/api";
 
 export class ApiRequestError extends Error {
   status?: number;
